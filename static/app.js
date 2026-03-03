@@ -118,6 +118,7 @@ function buildChordLine(width, chords, semitones, preferFlats) {
 let isAutoScrolling = false;
 let rafId = null;
 let lastTs = null;
+let scrollPos = 0; // float accumulator
 
 function setScrollButtonLabel() {
   if (!scrollToggleBtn) return;
@@ -129,20 +130,25 @@ function startAutoscroll() {
   isAutoScrolling = true;
   setScrollButtonLabel();
   lastTs = null;
+  scrollPos = songScrollEl.scrollTop; // initialize float position
 
   const step = (ts) => {
     if (!isAutoScrolling) return;
 
     if (lastTs == null) lastTs = ts;
-    const dt = (ts - lastTs) / 1000.0;
+    const dt = (ts - lastTs) / 1000.0; // seconds
     lastTs = ts;
 
     const speed = parseFloat((scrollSpeedEl && scrollSpeedEl.value) || "30"); // px/sec
-    songScrollEl.scrollTop += speed * dt;
+
+    // Accumulate in float so slow speeds still move
+    scrollPos += speed * dt;
+    songScrollEl.scrollTop = scrollPos;
 
     const atBottom = songScrollEl.scrollTop + songScrollEl.clientHeight >= songScrollEl.scrollHeight - 1;
     if (atBottom) {
       if (scrollLoopEl && scrollLoopEl.checked) {
+        scrollPos = 0;
         songScrollEl.scrollTop = 0;
       } else {
         stopAutoscroll();
