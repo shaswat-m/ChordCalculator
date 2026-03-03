@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Capo Offset</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">Capo Offset</div>
+    <div class="sub">Load or paste chord sheets, then change capo without mental math.</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="row">
+        <label class="label">Mode</label>
+        <select id="mode">
+          <option value="paste" selected>Paste (recommended)</option>
+          <option value="url">URL (best effort)</option>
+        </select>
+      </div>
+
+      <div id="urlBox" class="row hidden">
+        <label class="label">Song URL</label>
+        <input id="urlInput" placeholder="https://..." />
+      </div>
+
+      <div id="pasteBox" class="row">
+        <label class="label">Paste chord sheet</label>
+        <textarea id="textInput" rows="10" placeholder="Paste text with chord lines above lyric lines..."></textarea>
+      </div>
+
+      <div class="row">
+        <button id="loadBtn">Load</button>
+        <div id="status" class="status"></div>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="row">
+        <div class="meta">
+          <div><b>Detected capo:</b> <span id="detectedCapo">—</span></div>
+          <div><b>Source:</b> <span id="sourceUrl">—</span></div>
+        </div>
+
+        <div class="capo">
+          <label class="label">Target capo</label>
+          <select id="targetCapo"></select>
+          <label class="check">
+            <input type="checkbox" id="preferFlats" />
+            Prefer flats (Bb over A#)
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="songTitle" class="songTitle">—</div>
+      <div id="songArtist" class="songArtist"></div>
+      <pre id="songView" class="songView"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
