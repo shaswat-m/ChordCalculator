@@ -93,3 +93,36 @@ button:hover { border-color: #2b3a55; }
   line-height: 1.35;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
+
+.songScroll {
+  max-height: 70vh;        /* big enough to play from */
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #0b1220;
+}
+
+.songView {
+  margin: 0;               /* important inside a scroll container */
+  border: none;            /* container already has border */
+  background: transparent; /* container handles background */
+}
+
+.scrollControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.label.inline { width: auto; }
+
+.check.inline { margin-left: 6px; }
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-left: auto;
+}
