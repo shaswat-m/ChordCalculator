@@ -15,9 +15,23 @@ CAPO_RE = re.compile(r"\bcapo\b\D{0,10}(\d{1,2})\b", re.IGNORECASE)
 CHORD_TOKEN_RE = re.compile(
     r"""
     (?P<chord>
-      [A-G](?:\#|b)?              # root (escape # in verbose mode)
-      (?:[a-zA-Z0-9()+\-°øΔsusadddimaugMmajmin]*?)  # suffix (loose)
-      (?:/[A-G](?:\#|b)?)?        # optional slash bass
+      (?:                                   # Root note
+        [A-G](?:\#|b)?                      # A, Bb, C#, etc.
+      )
+      (?:                                   # Quality / extensions (optional)
+        (?:maj|min|m|dim|aug|sus)?\d*        # m, maj7, dim, sus4, etc.
+        (?:\([^)]*\))?                       # optional parenthetical like (add9)
+        (?:add\d+)?                           # add9, add11
+        (?:sus\d+)?                           # sus2, sus4
+        (?:maj\d+)?                           # maj7
+        (?:m(?:aj)?\d+)?                      # m7, m9, maj handled above too
+        (?:dim\d*)?                           # dim, dim7
+        (?:aug\d*)?                           # aug, aug7
+        (?:[0-9]+)?                           # bare numbers: 7, 9, 13
+        (?:[b#]\d+)*                          # alterations: b5 #9 etc.
+        (?:no\d+)?                            # no3 etc.
+        (?:\/[A-G](?:\#|b)?)?                 # slash bass
+      )?
     )
     """,
     re.VERBOSE
@@ -72,29 +86,28 @@ def detect_capo(text: str) -> Optional[int]:
         return None
     return None
 
-
 def is_probable_chord_line(line: str) -> bool:
     s = line.rstrip("\n")
     if not s.strip():
         return False
-    # Heuristic: chord lines have lots of chord tokens and few lowercase letters
+
     tokens = list(CHORD_TOKEN_RE.finditer(s))
     if len(tokens) < 1:
         return False
 
-    # Count matched characters
     matched_len = sum(len(m.group("chord")) for m in tokens)
     non_space_len = len(re.sub(r"\s+", "", s))
     if non_space_len == 0:
         return False
 
     ratio = matched_len / non_space_len
-    # lowercase penalty
-    lower = sum(1 for ch in s if ch.islower())
-    upper = sum(1 for ch in s if ch.isupper())
 
-    return ratio > 0.45 and (lower <= upper + 3)
+    # chord lines usually have fewer lowercase letters than lyric lines
+    letters = [ch for ch in s if ch.isalpha()]
+    lower = sum(1 for ch in letters if ch.islower())
+    upper = sum(1 for ch in letters if ch.isupper())
 
+    return ratio > 0.40 and lower <= upper + 6
 
 def chord_positions(chord_line: str) -> List[ChordToken]:
     out: List[ChordToken] = []
