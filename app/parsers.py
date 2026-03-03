@@ -15,14 +15,13 @@ CAPO_RE = re.compile(r"\bcapo\b\D{0,10}(\d{1,2})\b", re.IGNORECASE)
 CHORD_TOKEN_RE = re.compile(
     r"""
     (?P<chord>
-      [A-G](?:#|b)?              # root
+      [A-G](?:\#|b)?              # root (escape # in verbose mode)
       (?:[a-zA-Z0-9()+\-°øΔsusadddimaugMmajmin]*?)  # suffix (loose)
-      (?:/[A-G](?:#|b)?)?        # optional slash bass
+      (?:/[A-G](?:\#|b)?)?        # optional slash bass
     )
     """,
     re.VERBOSE
 )
-
 
 def fetch_html(url: str, timeout_s: float = 12.0) -> str:
     validate_public_http_url(url)
