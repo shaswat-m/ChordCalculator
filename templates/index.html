@@ -59,7 +59,28 @@
     <section class="card">
       <div id="songTitle" class="songTitle">—</div>
       <div id="songArtist" class="songArtist"></div>
+      <div class="scrollControls">
+      <button id="scrollToggleBtn" type="button">Start autoscroll</button>
+    
+      <label class="label inline">Speed</label>
+      <select id="scrollSpeed">
+        <option value="15">Slow (15 px/s)</option>
+        <option value="30" selected>Medium (30 px/s)</option>
+        <option value="45">Fast (45 px/s)</option>
+        <option value="60">Very fast (60 px/s)</option>
+      </select>
+    
+      <label class="check inline">
+        <input type="checkbox" id="scrollLoop" />
+        Loop to top
+      </label>
+    
+      <div class="hint">Tip: press <b>Space</b> to start/stop autoscroll.</div>
+    </div>
+    
+    <div id="songScroll" class="songScroll">
       <pre id="songView" class="songView"></pre>
+    </div>
     </section>
   </main>
 
